@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LexPedia — Arsilla Chairulnissa Law Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #7c6af7;
+    --accent2: #f7c26a;
+    --accent3: #6af7c2;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --danger: #f76a6a;
+    --glow: rgba(124, 106, 247, 0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG NOISE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; gap: 1.5rem;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem; font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    display: flex; align-items: center; gap: .5rem;
+    flex-shrink: 0;
+  }
+  .logo span { color: var(--accent); }
+  .logo-badge {
+    font-size: .55rem; font-weight: 700;
+    background: var(--accent); color: #fff;
+    padding: 2px 6px; border-radius: 4px;
+    letter-spacing: .05em; text-transform: uppercase;
+    align-self: flex-start; margin-top: 3px;
+  }
+  .search-bar {
+    flex: 1; display: flex; align-items: center; gap: .75rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: .5rem 1rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search-bar:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  .search-bar input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; flex: 1;
+  }
+  .search-bar input::placeholder { color: var(--muted); }
+  .search-icon { color: var(--muted); font-size: 1rem; }
+  .ai-btn {
+    display: flex; align-items: center; gap: .5rem;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    color: #fff; border: none; border-radius: 12px;
+    padding: .55rem 1.2rem; font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: .85rem; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(124,106,247,.3);
+  }
+  .ai-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 30px rgba(124,106,247,.5); }
+  .star-icon { animation: spin 4s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* LAYOUT */
+  .page { max-width: 1400px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 260px 1fr 280px; gap: 2rem; }
+
+  /* SIDEBAR LEFT */
+  .sidebar-left { position: sticky; top: 84px; height: fit-content; }
+  .sidebar-section { margin-bottom: 1.5rem; }
+  .sidebar-title {
+    font-family: 'Syne', sans-serif; font-size: .7rem;
+    font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); padding: .5rem 0 .75rem;
+    border-bottom: 1px solid var(--border); margin-bottom: .75rem;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .5rem .75rem; border-radius: 8px; cursor: pointer;
+    font-size: .88rem; color: var(--muted);
+    transition: all .15s; text-decoration: none;
+    border: 1px solid transparent;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); border-color: var(--border); }
+  .nav-item.active { background: var(--glow); color: var(--accent); border-color: var(--accent); }
+  .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+  /* MAIN CONTENT */
+  main { min-width: 0; }
+  .hero-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,106,247,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-crumb {
+    font-size: .75rem; color: var(--muted); margin-bottom: .75rem;
+    display: flex; align-items: center; gap: .4rem;
+  }
+  .hero-crumb a { color: var(--accent); text-decoration: none; }
+  .hero-crumb a:hover { text-decoration: underline; }
+  .hero-title {
+    font-family: 'Syne', sans-serif; font-size: 2.4rem;
+    font-weight: 800; line-height: 1.1; margin-bottom: .5rem;
+  }
+  .hero-title .highlight { color: var(--accent); }
+  .hero-subtitle { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; max-width: 600px; line-height: 1.6; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tag {
+    padding: .3rem .8rem; border-radius: 20px; font-size: .75rem;
+    font-weight: 500; border: 1px solid; cursor: pointer;
+    transition: all .2s;
+  }
+  .tag-purple { color: var(--accent); border-color: var(--accent); background: rgba(124,106,247,.08); }
+  .tag-yellow { color: var(--accent2); border-color: var(--accent2); background: rgba(247,194,106,.08); }
+  .tag-green { color: var(--accent3); border-color: var(--accent3); background: rgba(106,247,194,.08); }
+  .tag-red { color: var(--danger); border-color: var(--danger); background: rgba(247,106,106,.08); }
+  .tag:hover { transform: translateY(-1px); filter: brightness(1.2); }
+
+  /* STATS ROW */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.2rem;
+    text-align: center; transition: border-color .2s, transform .2s;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+
+  /* CONTENT SECTION */
+  .content-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem; margin-bottom: 2rem;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: .75rem;
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .icon-purple { background: rgba(124,106,247,.15); }
+  .icon-yellow { background: rgba(247,194,106,.15); }
+  .icon-green { background: rgba(106,247,194,.15); }
+  .icon-red { background: rgba(247,106,106,.15); }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700;
+  }
+  .section-header .count {
+    margin-left: auto; background: var(--surface2);
+    color: var(--muted); font-size: .75rem; padding: .2rem .6rem;
+    border-radius: 6px; border: 1px solid var(--border);
+  }
+
+  /* LAW CARDS GRID */
+  .law-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+  .law-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem; cursor: pointer;
+    transition: all .2s; text-decoration: none; color: inherit;
+    display: block;
+  }
+  .law-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,106,247,.15); }
+  .law-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+  .law-card-title { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700; line-height: 1.3; }
+  .law-card-badge {
+    font-size: .65rem; font-weight: 700; padding: .2rem .5rem;
+    border-radius: 5px; flex-shrink: 0; text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .badge-perdata { background: rgba(124,106,247,.2); color: var(--accent); }
+  .badge-pidana { background: rgba(247,106,106,.2); color: var(--danger); }
+  .badge-bisnis { background: rgba(247,194,106,.2); color: var(--accent2); }
+  .badge-konstitusi { background: rgba(106,247,194,.2); color: var(--accent3); }
+  .badge-internasional { background: rgba(106,194,247,.2); color: #6ac8f7; }
+  .badge-administrasi { background: rgba(194,106,247,.2); color: #c26af7; }
+  .law-card-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; margin-bottom: .75rem; }
+  .law-card-meta { display: flex; align-items: center; gap: .75rem; font-size: .75rem; color: var(--muted); }
+  .law-card-meta span { display: flex; align-items: center; gap: .25rem; }
+
+  /* ARTICLE CONTENT */
+  .article-body { font-size: .9rem; line-height: 1.8; color: #c8c8d8; }
+  .article-body h3 {
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+    color: var(--text); margin: 1.5rem 0 .75rem;
+    padding-left: .75rem; border-left: 3px solid var(--accent);
+  }
+  .article-body p { margin-bottom: 1rem; }
+  .article-body ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .article-body li { margin-bottom: .4rem; }
+  .article-body strong { color: var(--accent2); font-weight: 600; }
+  .article-body .law-ref {
+    display: inline-flex; align-items: center; gap: .25rem;
+    color: var(--accent); text-decoration: none; font-weight: 500;
+    border-bottom: 1px dashed var(--accent);
+    transition: border-style .15s;
+  }
+  .article-body .law-ref:hover { border-style: solid; }
+
+  /* ACCORDION */
+  .accordion { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: .75rem; }
+  .accordion-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; cursor: pointer; background: var(--surface2);
+    transition: background .2s; user-select: none;
+  }
+  .accordion-header:hover { background: #1e1e2e; }
+  .accordion-header h3 { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 600; }
+  .accordion-header .chevron { color: var(--muted); transition: transform .3s; font-size: .8rem; }
+  .accordion-header.open .chevron { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s cubic-bezier(.4,0,.2,1);
+    padding: 0 1.25rem; background: var(--surface);
+  }
+  .accordion-body.open { max-height: 800px; padding: 1.25rem; }
+
+  /* TABLE */
+  .law-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  .law-table th {
+    background: var(--surface2); padding: .75rem 1rem;
+    text-align: left; font-family: 'Syne', sans-serif;
+    font-size: .75rem; font-weight: 600; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .law-table td { padding: .75rem 1rem; border-bottom: 1px solid var(--border); color: #c8c8d8; vertical-align: top; }
+  .law-table tr:last-child td { border-bottom: none; }
+  .law-table tr:hover td { background: var(--surface2); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 1.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; padding-bottom: 1.5rem; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -1.5rem; top: 5px;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--accent); background: var(--bg);
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-date { font-size: .75rem; color: var(--accent); font-weight: 600; margin-bottom: .25rem; }
+  .timeline-title { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 600; margin-bottom: .35rem; }
+  .timeline-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+
+  /* SIDEBAR RIGHT */
+  .sidebar-right { position: sticky; top: 84px; height: fit-content; }
+  .widget {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem;
+  }
+  .widget-title {
+    font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em;
+    color: var(--muted); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .quick-ref-item {
+    display: flex; gap: .75rem; padding: .6rem 0;
+    border-bottom: 1px solid var(--border); cursor: pointer;
+    transition: color .15s;
+  }
+  .quick-ref-item:last-child { border-bottom: none; }
+  .quick-ref-item:hover .quick-ref-title { color: var(--accent); }
+  .quick-ref-num {
+    font-family: 'Syne', sans-serif; font-size: .7rem; font-weight: 700;
+    color: var(--accent); background: rgba(124,106,247,.1);
+    padding: .2rem .4rem; border-radius: 5px; height: fit-content;
+    flex-shrink: 0;
+  }
+  .quick-ref-title { font-size: .8rem; font-weight: 500; line-height: 1.4; }
+  .quick-ref-sub { font-size: .72rem; color: var(--muted); margin-top: .15rem; }
+
+  /* AI CHAT MODAL */
+  .ai-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    backdrop-filter: blur(8px); z-index: 1000;
+    display: none; align-items: flex-end; justify-content: flex-end;
+    padding: 1.5rem;
+  }
+  .ai-overlay.open { display: flex; }
+  .ai-panel {
+    width: 420px; height: 580px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px; overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(124,106,247,.2);
+    animation: slideUp .3s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ai-header {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, rgba(124,106,247,.15), rgba(167,139,250,.08));
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .ai-avatar {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(124,106,247,.4);
+  }
+  .ai-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; }
+  .ai-status { font-size: .75rem; color: var(--accent3); display: flex; align-items: center; gap: .3rem; }
+  .ai-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+  .ai-close {
+    margin-left: auto; background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 1.2rem; transition: color .15s; padding: .25rem;
+    border-radius: 6px;
+  }
+  .ai-close:hover { color: var(--text); background: var(--surface2); }
+  .ai-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
+  .ai-messages::-webkit-scrollbar { width: 4px; }
+  .ai-messages::-webkit-scrollbar-track { background: transparent; }
+  .ai-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .msg {
+    max-width: 85%; font-size: .85rem; line-height: 1.6; padding: .75rem 1rem;
+    border-radius: 14px; animation: msgIn .2s ease;
+  }
+  @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .msg-ai { background: var(--surface2); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg-user { background: linear-gradient(135deg, var(--accent), #a78bfa); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .typing { display: flex; gap: .3rem; align-items: center; padding: .75rem 1rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; border-bottom-left-radius: 4px; width: fit-content; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce .8s infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,100% { transform: none; } 50% { transform: translateY(-5px); background: var(--accent); } }
+  .ai-input-area {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: .75rem; align-items: flex-end;
+  }
+  .ai-input {
+    flex: 1; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: .65rem 1rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: .85rem;
+    outline: none; resize: none; max-height: 100px;
+    transition: border-color .2s;
+    scrollbar-width: none;
+  }
+  .ai-input:focus { border-color: var(--accent); }
+  .ai-input::placeholder { color: var(--muted); }
+  .ai-send {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    border: none; color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem; transition: transform .15s, box-shadow .15s;
+    flex-shrink: 0;
+  }
+  .ai-send:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(124,106,247,.5); }
+  .ai-send:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* CHIPS */
+  .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .75rem; }
+  .chip {
+    font-size: .75rem; padding: .3rem .7rem; border-radius: 20px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; transition: all .15s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,106,247,.08); }
+
+  /* SEARCH RESULTS DROPDOWN */
+  .search-dropdown {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; margin-top: .5rem;
+    overflow: hidden; display: none;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    z-index: 200;
+  }
+  .search-wrap { position: relative; flex: 1; }
+  .search-dropdown.show { display: block; }
+  .search-result {
+    padding: .75rem 1rem; cursor: pointer; transition: background .15s;
+    display: flex; align-items: center; gap: .75rem; border-bottom: 1px solid var(--border);
+  }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover { background: var(--surface2); }
+  .search-result-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .search-result-title { font-size: .85rem; font-weight: 500; }
+  .search-result-sub { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+
+  /* CATEGORY GRID */
+  .cat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .75rem; }
+  .cat-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1rem; text-align: center;
+    cursor: pointer; transition: all .2s; text-decoration: none; color: inherit;
+  }
+  .cat-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 25px rgba(124,106,247,.15); }
+  .cat-card .cat-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+  .cat-card .cat-name { font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700; }
+  .cat-card .cat-count { font-size: .7rem; color: var(--muted); margin-top: .2rem; }
+
+  /* INFO BOX */
+  .info-box {
+    border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0;
+    display: flex; gap: .75rem; align-items: flex-start;
+    font-size: .85rem; line-height: 1.6;
+  }
+  .info-box-purple { background: rgba(124,106,247,.08); border: 1px solid rgba(124,106,247,.25); }
+  .info-box-yellow { background: rgba(247,194,106,.08); border: 1px solid rgba(247,194,106,.25); }
+  .info-box .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+
+  /* FLOATING AI BUTTON */
+  .fab {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+    width: 60px; height: 60px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), #a78bfa);
+    border: none; color: #fff; cursor: pointer; font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 30px rgba(124,106,247,.5);
+    transition: transform .2s, box-shadow .2s;
+    animation: fabPulse 3s ease-in-out infinite;
+  }
+  .fab:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(124,106,247,.7); }
+  @keyframes fabPulse {
+    0%,100% { box-shadow: 0 8px 30px rgba(124,106,247,.5); }
+    50% { box-shadow: 0 8px 40px rgba(124,106,247,.8), 0 0 0 8px rgba(124,106,247,.1); }
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); margin-top: 4rem;
+    padding: 2rem; text-align: center; color: var(--muted); font-size: .8rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .page { grid-template-columns: 220px 1fr; }
+    .sidebar-right { display: none; }
+  }
+  @media (max-width: 768px) {
+    .page { grid-template-columns: 1fr; padding: 1rem; }
+    .sidebar-left { display: none; }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .law-grid { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: repeat(2,1fr); }
+    .hero-title { font-size: 1.6rem; }
+    .ai-panel { width: 100%; height: 70vh; }
+    .ai-overlay { padding: 0; align-items: flex-end; }
+    .ai-panel { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Lex<span>Pedia</span><span class="logo-badge">Law</span></a>
+    <div class="search-wrap">
+      <div class="search-bar" id="searchBar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari pasal, undang-undang, atau topik hukum..." autocomplete="off">
+      </div>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <button class="ai-btn" onclick="toggleAI()">
+      <span class="star-icon">✦</span> Star Laws AI
+    </button>
+  </div>
+</header>
+
+<!-- PAGE LAYOUT -->
+<div class="page">
+
+  <!-- SIDEBAR LEFT -->
+  <aside class="sidebar-left">
+    <div class="sidebar-section">
+      <div class="sidebar-title">🗂 Kategori Hukum</div>
+      <a class="nav-item active" href="#hukum-perdata"><span class="dot"></span>Hukum Perdata</a>
+      <a class="nav-item" href="#hukum-pidana"><span class="dot"></span>Hukum Pidana</a>
+      <a class="nav-item" href="#hukum-bisnis"><span class="dot"></span>Hukum Bisnis</a>
+      <a class="nav-item" href="#hukum-konstitusi"><span class="dot"></span>Hukum Konstitusi</a>
+      <a class="nav-item" href="#hukum-internasional"><span class="dot"></span>Hukum Internasional</a>
+      <a class="nav-item" href="#hukum-administrasi"><span class="dot"></span>Hukum Administrasi</a>
+      <a class="nav-item" href="#hukum-ketenagakerjaan"><span class="dot"></span>Hukum Ketenagakerjaan</a>
+      <a class="nav-item" href="#hukum-pajak"><span class="dot"></span>Hukum Pajak</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">📚 Referensi Cepat</div>
+      <a class="nav-item" href="#uud45"><span class="dot"></span>UUD 1945</a>
+      <a class="nav-item" href="#kuhp"><span class="dot"></span>KUHP</a>
+      <a class="nav-item" href="#kuhperdata"><span class="dot"></span>KUH Perdata</a>
+      <a class="nav-item" href="#uu-pt"><span class="dot"></span>UU No.40/2007 (PT)</a>
+      <a class="nav-item" href="#uu-tenaker"><span class="dot"></span>UU Ketenagakerjaan</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">🔖 Tools</div>
+      <a class="nav-item" href="#timeline"><span class="dot"></span>Timeline Hukum</a>
+      <a class="nav-item" href="#perbandingan"><span class="dot"></span>Perbandingan UU</a>
+      <a class="nav-item" href="#glosarium"><span class="dot"></span>Glosarium Hukum</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero-section">
+      <div class="hero-crumb"><a href="#">Beranda</a> › <a href="#">Ensiklopedia</a> › Hukum Indonesia</div>
+      <h1 class="hero-title">Ensiklopedia <span class="highlight">Hukum</span><br>Indonesia Lengkap</h1>
+      <p class="hero-subtitle">Referensi hukum terlengkap dari <strong>Arsilla Chairulnissa Law Firm</strong> — dari perdata hingga pidana, bisnis sampai konstitusi. Diperkuat AI <strong>Star Laws</strong> untuk konsultasi instan.</p>
+      <div class="hero-tags">
+        <span class="tag tag-purple">⚖️ Hukum Perdata</span>
+        <span class="tag tag-red">🔒 Hukum Pidana</span>
+        <span class="tag tag-yellow">💼 Hukum Bisnis</span>
+        <span class="tag tag-green">🌐 Hukum Internasional</span>
+        <span class="tag tag-purple">📜 Konstitusi</span>
+        <span class="tag tag-yellow">👔 Ketenagakerjaan</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Artikel Hukum</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Bidang Hukum</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Undang-Undang</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">AI Star Laws</div>
+      </div>
+    </div>
+
+    <!-- KATEGORI -->
+    <div class="content-section">
+      <div class="section-header">
+        <div class="section-icon icon-purple">🗂</div>
+        <h2>Jelajahi Kategori Hukum</h2>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card"><div class="cat-icon">⚖️</div><div class="cat-name">Hukum Perdata</div><div class="cat-count">45 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">🔒</div><div class="cat-name">Hukum Pidana</div><div class="cat-count">38 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">💼</div><div class="cat-name">Hukum Bisnis</div><div class="cat-count">32 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">📜</div><div class="cat-name">Konstitusi</div><div class="cat-count">20 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">🌐</div><div class="cat-name">Hukum Internasional</div><div class="cat-count">25 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">🏛️</div><div class="cat-name">Hukum Administrasi</div><div class="cat-count">18 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">👔</div><div class="cat-name">Ketenagakerjaan</div><div class="cat-count">22 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">💰</div><div class="cat-name">Hukum Pajak</div><div class="cat-count">16 artikel</div></div>
+        <div class="cat-card"><div class="cat-icon">🏠</div><div class="cat-name">Hukum Agraria</div><div class="cat-count">14 artikel</div></div>
+      </div>
+    </div>
+
+    <!-- HUKUM PERDATA -->
+    <div class="content-section" id="hukum-perdata">
+      <div class="section-header">
+        <div class="section-icon icon-purple">⚖️</div>
+        <h2>Hukum Perdata</h2>
+        <span class="count">45 artikel</span>
+      </div>
+      <div class="article-body">
+        <p><strong>Hukum Perdata</strong> (burgerlijk recht) adalah keseluruhan peraturan hukum yang mengatur hubungan antara orang-perorangan, termasuk badan hukum, dalam masyarakat. Sumber utama hukum perdata Indonesia adalah <a class="law-ref" href="#">Kitab Undang-Undang Hukum Perdata (KUH Perdata / BW)</a> yang merupakan warisan hukum kolonial Belanda.</p>
+        <h3>Ruang Lingkup Hukum Perdata</h3>
+        <ul>
+          <li><strong>Hukum Orang:</strong> Mengatur tentang subjek hukum, kecakapan hukum, domisili, dan status hukum seseorang.</li>
+          <li><strong>Hukum Keluarga:</strong> Meliputi perkawinan, perceraian, hubungan orang tua-anak, dan wali.</li>
+          <li><strong>Hukum Waris:</strong> Mengatur peralihan harta kekayaan dari seseorang yang meninggal kepada ahli warisnya.</li>
+          <li><strong>Hukum Harta Kekayaan:</strong> Mencakup hukum benda dan hukum perikatan.</li>
+        </ul>
+        <div class="info-box info-box-purple">
+          <span class="info-icon">💡</span>
+          <div>KUH Perdata Indonesia terdiri dari 4 buku: Buku I (Orang), Buku II (Benda), Buku III (Perikatan), dan Buku IV (Pembuktian & Kadaluwarsa). Total terdapat 1977 pasal.</div>
+        </div>
+      </div>
+      <br>
+      <div class="law-grid">
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Perjanjian & Kontrak</div><span class="law-card-badge badge-perdata">Perdata</span></div>
+          <div class="law-card-desc">Syarat sah perjanjian, asas konsensualisme, kebebasan berkontrak, dan akibat hukum perikatan berdasarkan Pasal 1320-1456 KUH Perdata.</div>
+          <div class="law-card-meta"><span>📖 Pasal 1320–1456</span><span>⏱ 12 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Perkawinan</div><span class="law-card-badge badge-perdata">Perdata</span></div>
+          <div class="law-card-desc">UU No.1 Tahun 1974 tentang Perkawinan — syarat, larangan, hak dan kewajiban, serta putusnya perkawinan.</div>
+          <div class="law-card-meta"><span>📖 UU 1/1974</span><span>⏱ 15 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Waris</div><span class="law-card-badge badge-perdata">Perdata</span></div>
+          <div class="law-card-desc">Pewarisan berdasarkan undang-undang (ab intestato) dan wasiat (testamen), ahli waris, legitieme portie, dan surat wasiat.</div>
+          <div class="law-card-meta"><span>📖 Pasal 830–1130</span><span>⏱ 18 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Benda & Hak Milik</div><span class="law-card-badge badge-perdata">Perdata</span></div>
+          <div class="law-card-desc">Hak kebendaan, hak milik, hak guna usaha, hak guna bangunan, hipotik, gadai, dan fidusia.</div>
+          <div class="law-card-meta"><span>📖 Pasal 499–864</span><span>⏱ 10 min baca</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- HUKUM PIDANA -->
+    <div class="content-section" id="hukum-pidana">
+      <div class="section-header">
+        <div class="section-icon icon-red">🔒</div>
+        <h2>Hukum Pidana</h2>
+        <span class="count">38 artikel</span>
+      </div>
+      <div class="article-body">
+        <p><strong>Hukum Pidana</strong> adalah sekumpulan peraturan hukum yang menentukan perbuatan-perbuatan yang dilarang dan dikenai sanksi pidana bagi yang melanggarnya. Indonesia menggunakan <a class="law-ref" href="#">KUHP (Kitab Undang-Undang Hukum Pidana)</a> yang per 2023 telah diperbarui dengan UU No.1 Tahun 2023.</p>
+        <div class="info-box info-box-yellow">
+          <span class="info-icon">⚠️</span>
+          <div>KUHP baru (UU No.1/2023) mulai berlaku efektif pada <strong>2 Januari 2026</strong>. Banyak perubahan signifikan termasuk delik kesusilaan, penghinaan, dan pemidanaan korporasi.</div>
+        </div>
+      </div>
+      <br>
+      <div class="accordion" id="acc1">
+        <div class="accordion-header" onclick="toggleAcc('acc1')">
+          <h3>📋 Asas-Asas Hukum Pidana</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="article-body">
+            <ul>
+              <li><strong>Asas Legalitas</strong> — Nullum crimen sine lege: tidak ada tindak pidana tanpa undang-undang (Pasal 1 KUHP)</li>
+              <li><strong>Asas Presumption of Innocence</strong> — Praduga tak bersalah sampai terbukti di pengadilan</li>
+              <li><strong>Asas Non Bis In Idem</strong> — Seseorang tidak dapat diadili dua kali untuk perbuatan yang sama</li>
+              <li><strong>Asas Territorialitas</strong> — KUHP berlaku bagi siapapun yang melakukan tindak pidana di wilayah NKRI</li>
+              <li><strong>Asas Personalitas</strong> — KUHP berlaku bagi WNI yang melakukan kejahatan di luar negeri</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion" id="acc2">
+        <div class="accordion-header" onclick="toggleAcc('acc2')">
+          <h3>⚡ Unsur-Unsur Tindak Pidana</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="article-body">
+            <p>Suatu perbuatan dapat dikategorikan tindak pidana jika memenuhi unsur-unsur berikut:</p>
+            <ul>
+              <li><strong>Actus Reus</strong> — Perbuatan fisik atau kelalaian yang dilarang undang-undang</li>
+              <li><strong>Mens Rea</strong> — Kesengajaan (dolus) atau kelalaian (culpa) pelaku</li>
+              <li><strong>Sifat Melawan Hukum</strong> — Perbuatan bertentangan dengan norma hukum yang berlaku</li>
+              <li><strong>Dapat Dipertanggungjawabkan</strong> — Pelaku harus sehat secara mental dan cakap hukum</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="accordion" id="acc3">
+        <div class="accordion-header" onclick="toggleAcc('acc3')">
+          <h3>⚖️ Jenis-Jenis Pidana (KUHP Baru 2023)</h3>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="article-body">
+            <p><strong>Pidana Pokok:</strong> Pidana penjara, pidana tutupan, pidana pengawasan, pidana denda, pidana kerja sosial.</p>
+            <p><strong>Pidana Tambahan:</strong> Pencabutan hak tertentu, perampasan barang tertentu, pengumuman putusan hakim, pembayaran ganti rugi, pencabutan izin usaha, pemenuhan kewajiban adat.</p>
+            <p><strong>Tindakan:</strong> Perawatan dalam lembaga, penyerahan kepada pemerintah, rehabilitasi.</p>
+          </div>
+        </div>
+      </div>
+      <br>
+      <div class="law-grid">
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Tindak Pidana Korupsi</div><span class="law-card-badge badge-pidana">Pidana</span></div>
+          <div class="law-card-desc">UU No.31/1999 jo UU No.20/2001 — delik korupsi, gratifikasi, suap, kerugian negara, dan pembuktian terbalik.</div>
+          <div class="law-card-meta"><span>📖 UU 20/2001</span><span>⏱ 20 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Tindak Pidana Siber</div><span class="law-card-badge badge-pidana">Pidana</span></div>
+          <div class="law-card-desc">UU ITE No.19/2016 — pencemaran nama baik online, hoaks, akses ilegal sistem komputer, dan konten terlarang.</div>
+          <div class="law-card-meta"><span>📖 UU 19/2016</span><span>⏱ 14 min baca</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- HUKUM BISNIS -->
+    <div class="content-section" id="hukum-bisnis">
+      <div class="section-header">
+        <div class="section-icon icon-yellow">💼</div>
+        <h2>Hukum Bisnis & Perusahaan</h2>
+        <span class="count">32 artikel</span>
+      </div>
+      <div class="article-body">
+        <p><strong>Hukum Bisnis</strong> mengatur seluruh aspek legal dalam kegiatan usaha, mulai dari pendirian perusahaan, perjanjian bisnis, perlindungan konsumen, hingga kepailitan dan PKPU.</p>
+      </div>
+      <br>
+      <div class="law-grid">
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Pendirian Perseroan Terbatas</div><span class="law-card-badge badge-bisnis">Bisnis</span></div>
+          <div class="law-card-desc">Prosedur pendirian PT, modal dasar & disetor, anggaran dasar, RUPS, direksi, komisaris berdasarkan UU No.40/2007.</div>
+          <div class="law-card-meta"><span>📖 UU 40/2007</span><span>⏱ 22 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Kepailitan & PKPU</div><span class="law-card-badge badge-bisnis">Bisnis</span></div>
+          <div class="law-card-desc">UU No.37/2004 — syarat kepailitan, PKPU (Penundaan Kewajiban Pembayaran Utang), kurator, dan likuidasi aset.</div>
+          <div class="law-card-meta"><span>📖 UU 37/2004</span><span>⏱ 25 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Perlindungan Konsumen</div><span class="law-card-badge badge-bisnis">Bisnis</span></div>
+          <div class="law-card-desc">UU No.8/1999 — hak konsumen, kewajiban pelaku usaha, klausula baku, tanggung jawab produk, dan penyelesaian sengketa BPSK.</div>
+          <div class="law-card-meta"><span>📖 UU 8/1999</span><span>⏱ 16 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hak Kekayaan Intelektual</div><span class="law-card-badge badge-bisnis">Bisnis</span></div>
+          <div class="law-card-desc">Merek, paten, hak cipta, desain industri — perlindungan, pendaftaran, lisensi, dan penegakan HKI di Indonesia.</div>
+          <div class="law-card-meta"><span>📖 UU 28/2014</span><span>⏱ 19 min baca</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- HUKUM KONSTITUSI -->
+    <div class="content-section" id="hukum-konstitusi">
+      <div class="section-header">
+        <div class="section-icon icon-green">📜</div>
+        <h2>Hukum Tata Negara & Konstitusi</h2>
+        <span class="count">20 artikel</span>
+      </div>
+      <div class="article-body">
+        <p><strong>Hukum Tata Negara</strong> mempelajari struktur negara, lembaga-lembaga negara, hubungan antar lembaga, dan hak-hak fundamental warga negara sebagaimana diatur dalam UUD 1945.</p>
+        <h3>Lembaga-Lembaga Negara Indonesia</h3>
+      </div>
+      <br>
+      <table class="law-table">
+        <thead>
+          <tr><th>Lembaga</th><th>Dasar Hukum</th><th>Fungsi Utama</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MPR</td><td>Pasal 2–4 UUD 1945</td><td>Mengubah & menetapkan UUD, melantik Presiden/Wapres</td></tr>
+          <tr><td>DPR</td><td>Pasal 19–22D UUD 1945</td><td>Legislasi, anggaran, dan pengawasan pemerintah</td></tr>
+          <tr><td>DPD</td><td>Pasal 22C–22D UUD 1945</td><td>Representasi daerah, ikut membahas RUU terkait daerah</td></tr>
+          <tr><td>Presiden</td><td>Pasal 4–16 UUD 1945</td><td>Kekuasaan eksekutif, kepala negara & pemerintahan</td></tr>
+          <tr><td>Mahkamah Agung</td><td>Pasal 24A UUD 1945</td><td>Puncak peradilan umum, kasasi, grasi, rehabilitasi</td></tr>
+          <tr><td>Mahkamah Konstitusi</td><td>Pasal 24C UUD 1945</td><td>Uji materiil UU, sengketa Pemilu, pembubaran parpol</td></tr>
+          <tr><td>BPK</td><td>Pasal 23E–23G UUD 1945</td><td>Pemeriksaan pengelolaan & tanggung jawab keuangan negara</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HUKUM INTERNASIONAL -->
+    <div class="content-section" id="hukum-internasional">
+      <div class="section-header">
+        <div class="section-icon icon-green">🌐</div>
+        <h2>Hukum Internasional</h2>
+        <span class="count">25 artikel</span>
+      </div>
+      <div class="law-grid">
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Hukum Perjanjian Internasional</div><span class="law-card-badge badge-internasional">Internasional</span></div>
+          <div class="law-card-desc">Konvensi Wina 1969, ratifikasi, aksesi, reservasi, dan hierarki perjanjian internasional dalam hukum Indonesia.</div>
+          <div class="law-card-meta"><span>📖 UU 24/2000</span><span>⏱ 17 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Arbitrase Internasional</div><span class="law-card-badge badge-internasional">Internasional</span></div>
+          <div class="law-card-desc">ICSID, ICC, SIAC, dan BANI — penyelesaian sengketa bisnis internasional, klausula arbitrase, dan eksekusi putusan asing.</div>
+          <div class="law-card-meta"><span>📖 UU 30/1999</span><span>⏱ 20 min baca</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- KETENAGAKERJAAN -->
+    <div class="content-section" id="hukum-ketenagakerjaan">
+      <div class="section-header">
+        <div class="section-icon icon-yellow">👔</div>
+        <h2>Hukum Ketenagakerjaan</h2>
+        <span class="count">22 artikel</span>
+      </div>
+      <div class="article-body">
+        <p><strong>Hukum Ketenagakerjaan</strong> mengatur hubungan antara pekerja, pengusaha, dan pemerintah. Dasar hukum utama adalah UU No.13 Tahun 2003 yang telah diubah oleh <strong>UU Cipta Kerja (Omnibus Law)</strong> No.6 Tahun 2023.</p>
+        <div class="info-box info-box-yellow">
+          <span class="info-icon">🔔</span>
+          <div>Pasca UU Cipta Kerja, terjadi perubahan signifikan pada: ketentuan PKWT (kontrak), outsourcing, pesangon, upah minimum, dan PHK. Simak artikel lengkapnya!</div>
+        </div>
+      </div>
+      <br>
+      <div class="law-grid">
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">PHK & Pesangon</div><span class="law-card-badge badge-bisnis">Tenaga Kerja</span></div>
+          <div class="law-card-desc">Alasan PHK yang sah, prosedur PHK, besaran pesangon, UPMK, dan penggantian hak pasca UU Cipta Kerja.</div>
+          <div class="law-card-meta"><span>📖 UU 6/2023</span><span>⏱ 18 min baca</span></div>
+        </a>
+        <a class="law-card" href="#">
+          <div class="law-card-header"><div class="law-card-title">Kontrak Kerja & PKWT</div><span class="law-card-badge badge-bisnis">Tenaga Kerja</span></div>
+          <div class="law-card-desc">Syarat perjanjian kerja, jangka waktu PKWT, PKWTT, masa percobaan, dan hak kompensasi PKWT.</div>
+          <div class="law-card-meta"><span>📖 PP 35/2021</span><span>⏱ 14 min baca</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="content-section" id="timeline">
+      <div class="section-header">
+        <div class="section-icon icon-purple">⏳</div>
+        <h2>Timeline Perkembangan Hukum Indonesia</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">1945</div>
+          <div class="timeline-title">UUD 1945 Disahkan</div>
+          <div class="timeline-desc">Konstitusi pertama Indonesia disahkan pada 18 Agustus 1945, menjadi dasar ketatanegaraan NKRI.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1974</div>
+          <div class="timeline-title">UU Perkawinan No.1/1974</div>
+          <div class="timeline-desc">Kodifikasi hukum perkawinan nasional yang mengatur syarat perkawinan, hak suami-istri, dan putusnya perkawinan.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">1999–2002</div>
+          <div class="timeline-title">Amandemen UUD 1945</div>
+          <div class="timeline-desc">Empat kali amandemen mengubah struktur ketatanegaraan: pembatasan masa jabatan presiden, pembentukan MK, DPD, dan KY.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2003</div>
+          <div class="timeline-title">UU Ketenagakerjaan No.13/2003</div>
+          <div class="timeline-desc">Regulasi komprehensif hubungan industrial yang menjadi backbone hukum ketenagakerjaan Indonesia selama dua dekade.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2020</div>
+          <div class="timeline-title">UU Cipta Kerja (Omnibus Law)</div>
+          <div class="timeline-desc">Reformasi regulasi besar yang mengubah ratusan undang-undang sekaligus untuk kemudahan berusaha.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2023</div>
+          <div class="timeline-title">KUHP Baru (UU No.1/2023)</div>
+          <div class="timeline-desc">Pembaruan KUHP warisan Belanda dengan dekolonisasi hukum pidana, berlaku efektif Januari 2026.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOSARIUM -->
+    <div class="content-section" id="glosarium">
+      <div class="section-header">
+        <div class="section-icon icon-green">📖</div>
+        <h2>Glosarium Hukum</h2>
+        <span class="count">100+ istilah</span>
+      </div>
+      <table class="law-table">
+        <thead><tr><th>Istilah</th><th>Definisi</th><th>Bidang</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Actus Reus</strong></td><td>Unsur perbuatan fisik atau kelalaian dalam suatu tindak pidana</td><td>Pidana</td></tr>
+          <tr><td><strong>Mens Rea</strong></td><td>Unsur kesalahan (niat jahat/kelalaian) pelaku tindak pidana</td><td>Pidana</td></tr>
+          <tr><td><strong>Force Majeure</strong></td><td>Keadaan memaksa yang membebaskan salah satu pihak dari kewajiban kontrak</td><td>Perdata</td></tr>
+          <tr><td><strong>Persona Non Grata</strong></td><td>Orang yang tidak diterima di negara tertentu dalam konteks diplomatik</td><td>Internasional</td></tr>
+          <tr><td><strong>Ultra Vires</strong></td><td>Tindakan korporasi yang melampaui kewenangan anggaran dasarnya</td><td>Bisnis</td></tr>
+          <tr><td><strong>Lex Specialis</strong></td><td>Hukum khusus mengalahkan hukum umum (lex specialis derogat legi generali)</td><td>Umum</td></tr>
+          <tr><td><strong>Stare Decisis</strong></td><td>Prinsip mengikuti putusan pengadilan terdahulu (preseden)</td><td>Umum</td></tr>
+          <tr><td><strong>Pacta Sunt Servanda</strong></td><td>Perjanjian yang dibuat secara sah harus ditaati para pihak</td><td>Perdata</td></tr>
+          <tr><td><strong>Ne Bis In Idem</strong></td><td>Larangan mengadili seseorang dua kali untuk perbuatan yang sama</td><td>Pidana</td></tr>
+          <tr><td><strong>Subrogasi</strong></td><td>Penggantian hak kreditur oleh pihak ketiga yang melunasi utang</td><td>Perdata</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- SIDEBAR RIGHT -->
+  <aside class="sidebar-right">
+    <div class="widget">
+      <div class="widget-title">⚡ Artikel Terpopuler</div>
+      <div class="quick-ref-item"><div class="quick-ref-num">01</div><div><div class="quick-ref-title">Syarat Sah Perjanjian</div><div class="quick-ref-sub">Pasal 1320 KUH Perdata</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">02</div><div><div class="quick-ref-title">PHK & Pesangon 2024</div><div class="quick-ref-sub">UU Cipta Kerja terbaru</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">03</div><div><div class="quick-ref-title">Pidana Korupsi</div><div class="quick-ref-sub">UU No.20/2001</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">04</div><div><div class="quick-ref-title">Pendirian PT Online</div><div class="quick-ref-sub">OSS & AHU Online</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">05</div><div><div class="quick-ref-title">Delik UU ITE</div><div class="quick-ref-sub">Pasal 27–29 UU ITE</div></div></div>
+    </div>
+    <div class="widget">
+      <div class="widget-title">🔥 Update Terbaru</div>
+      <div class="quick-ref-item"><div class="quick-ref-num">NEW</div><div><div class="quick-ref-title">KUHP Baru Berlaku 2026</div><div class="quick-ref-sub">Ringkasan perubahan utama</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">NEW</div><div><div class="quick-ref-title">Peraturan AI & Data Pribadi</div><div class="quick-ref-sub">UU PDP & regulasi terkini</div></div></div>
+      <div class="quick-ref-item"><div class="quick-ref-num">UPD</div><div><div class="quick-ref-title">PP Pensiun 2024</div><div class="quick-ref-sub">Peraturan batas usia pensiun</div></div></div>
+    </div>
+    <div class="widget" style="background: linear-gradient(135deg, rgba(124,106,247,.15), rgba(167,139,250,.08)); border-color: rgba(124,106,247,.3);">
+      <div class="widget-title" style="color: var(--accent);">✦ Star Laws AI</div>
+      <p style="font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem;">Punya pertanyaan hukum? Tanya langsung ke <strong style="color: var(--accent);">Star Laws</strong> — AI hukum yang siap bantu 24/7!</p>
+      <button onclick="toggleAI()" style="width: 100%; background: linear-gradient(135deg, var(--accent), #a78bfa); border: none; color: #fff; border-radius: 10px; padding: .7rem; font-family: 'Syne', sans-serif; font-weight: 700; cursor: pointer; font-size: .85rem; transition: opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">💬 Mulai Chat</button>
+    </div>
+    <div class="widget">
+      <div class="widget-title">📌 Tentang Kami</div>
+      <p style="font-size: .8rem; color: var(--muted); line-height: 1.6;"><strong style="color: var(--text);">Arsilla Chairulnissa</strong> adalah firma hukum modern yang berkomitmen menghadirkan edukasi hukum berkualitas tinggi dan aksesibel untuk semua kalangan.</p>
+      <div style="margin-top: .75rem; display: flex; gap: .5rem; flex-wrap: wrap;">
+        <span class="tag tag-purple" style="font-size: .7rem;">🏛️ Law Firm</span>
+        <span class="tag tag-green" style="font-size: .7rem;">📚 Edukasi</span>
+        <span class="tag tag-yellow" style="font-size: .7rem;">🤝 Konsultasi</span>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Arsilla Chairulnissa Law Wiki</strong> — Powered by <strong>LexPedia</strong> & <strong>Star Laws AI</strong></p>
+  <p style="margin-top:.4rem; font-size:.75rem; color: #555">Informasi pada platform ini bersifat edukatif. Untuk konsultasi hukum resmi, hubungi firma kami.</p>
+</footer>
+
+<!-- FLOATING AI BUTTON -->
+<button class="fab" onclick="toggleAI()" title="Chat dengan Star Laws AI">✦</button>
+
+<!-- AI CHAT MODAL -->
+<div class="ai-overlay" id="aiOverlay" onclick="closeAIOnOverlay(event)">
+  <div class="ai-panel">
+    <div class="ai-header">
+      <div class="ai-avatar">✦</div>
+      <div>
+        <div class="ai-name">Star Laws AI</div>
+        <div class="ai-status">Online & siap membantu</div>
+      </div>
+      <button class="ai-close" onclick="toggleAI()">✕</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg msg-ai">Halo! Aku <strong>Star Laws</strong> — AI hukum dari <strong>Arsilla Chairulnissa Law Firm</strong> 🌟<br><br>Tanyain apa aja soal hukum Indonesia, mulai dari perdata, pidana, bisnis, ketenagakerjaan, sampe konstitusi. Gas aja!</div>
+    </div>
+    <div class="chip-row" id="chipRow">
+      <span class="chip" onclick="sendChip(this)">⚖️ Syarat sah kontrak</span>
+      <span class="chip" onclick="sendChip(this)">💼 Cara pendirian PT</span>
+      <span class="chip" onclick="sendChip(this)">👔 Hak pesangon PHK</span>
+      <span class="chip" onclick="sendChip(this)">🔒 Delik UU ITE</span>
+    </div>
+    <div class="ai-input-area">
+      <textarea class="ai-input" id="aiInput" placeholder="Tanya soal hukum..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="ai-send" id="aiSend" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ACCORDION
+function toggleAcc(id) {
+  const el = document.getElementById(id);
+  const header = el.querySelector('.accordion-header');
+  const body = el.querySelector('.accordion-body');
+  const isOpen = header.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// AI PANEL
+function toggleAI() {
+  const overlay = document.getElementById('aiOverlay');
+  overlay.classList.toggle('open');
+  if (overlay.classList.contains('open')) {
+    setTimeout(() => document.getElementById('aiInput').focus(), 300);
+  }
+}
+function closeAIOnOverlay(e) {
+  if (e.target === document.getElementById('aiOverlay')) toggleAI();
+}
+
+// SEARCH
+const searchData = [
+  { icon: '⚖️', title: 'Hukum Perjanjian & Kontrak', sub: 'Hukum Perdata · KUH Perdata' },
+  { icon: '🔒', title: 'Tindak Pidana Korupsi', sub: 'Hukum Pidana · UU 20/2001' },
+  { icon: '💼', title: 'Pendirian Perseroan Terbatas', sub: 'Hukum Bisnis · UU 40/2007' },
+  { icon: '📜', title: 'Amandemen UUD 1945', sub: 'Konstitusi · 1999–2002' },
+  { icon: '👔', title: 'PHK & Pesangon', sub: 'Ketenagakerjaan · UU Cipta Kerja' },
+  { icon: '🌐', title: 'Arbitrase Internasional', sub: 'Hukum Internasional · UU 30/1999' },
+  { icon: '💰', title: 'Pajak Penghasilan', sub: 'Hukum Pajak · UU PPh' },
+  { icon: '📖', title: 'Glosarium Hukum', sub: '100+ istilah legal' },
+];
+const inp = document.getElementById('searchInput');
+const dd = document.getElementById('searchDropdown');
+inp.addEventListener('input', () => {
+  const q = inp.value.trim().toLowerCase();
+  if (!q) { dd.classList.remove('show'); return; }
+  const res = searchData.filter(d => d.title.toLowerCase().includes(q) || d.sub.toLowerCase().includes(q));
+  if (!res.length) { dd.classList.remove('show'); return; }
+  dd.innerHTML = res.map(d => `<div class="search-result" onclick="selectResult('${d.title}')"><span class="search-result-icon">${d.icon}</span><div><div class="search-result-title">${d.title}</div><div class="search-result-sub">${d.sub}</div></div></div>`).join('');
+  dd.classList.add('show');
+});
+document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) dd.classList.remove('show'); });
+function selectResult(title) { inp.value = title; dd.classList.remove('show'); }
+
+// AI CHAT
+const SYSTEM_PROMPT = `Kamu adalah Star Laws, asisten hukum AI dari firma hukum Arsilla Chairulnissa. Kamu ahli dalam hukum Indonesia: hukum perdata, pidana, bisnis, konstitusi, ketenagakerjaan, pajak, dan hukum internasional. 
+
+Kepribadianmu: Cerdas, modern, dan ramah ala Gen Z — pakai bahasa yang santai tapi tetap profesional dan akurat. Gunakan emoji secukupnya. Jawab dengan jelas, terstruktur, dan kasih referensi pasal/UU yang relevan. 
+
+PENTING: Selalu ingatkan user bahwa untuk kasus hukum spesifik, sebaiknya konsultasi langsung dengan advokat di Arsilla Chairulnissa Law Firm.`;
+
+let chatHistory = [];
+let isLoading = false;
+
+async function sendMessage() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg || isLoading) return;
+  appendMessage(msg, 'user');
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('chipRow').style.display = 'none';
+  chatHistory.push({ role: 'user', content: msg });
+  showTyping();
+  setLoading(true);
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.map(b => b.text || '').join('') || 'Maaf, ada kendala teknis. Coba lagi ya!';
+    appendMessage(reply, 'ai');
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch {
+    removeTyping();
+    appendMessage('Aduh, koneksi bermasalah nih 😅 Coba lagi bentar ya!', 'ai');
+  }
+  setLoading(false);
+}
+
+function appendMessage(text, role) {
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className = `msg msg-${role}`;
+  div.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.id = 'typing';
+  div.className = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function removeTyping() { document.getElementById('typing')?.remove(); }
+function setLoading(v) { isLoading = v; document.getElementById('aiSend').disabled = v; }
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+function sendChip(el) {
+  document.getElementById('aiInput').value = el.textContent.replace(/^[^\s]+\s/, '');
+  sendMessage();
+}
+</script>
+</body>
+</html>
